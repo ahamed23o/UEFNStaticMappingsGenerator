@@ -80,6 +80,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Private\Aes.cpp" />
     <ClCompile Include="Source\Private\Dumper.cpp" />
     <ClCompile Include="Source\Private\Main.cpp" />
     <ClCompile Include="Source\Private\Mappings.cpp" />
@@ -87,6 +88,8 @@
     <ClCompile Include="Source\Private\zstd.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Public\Aes.h" />
+    <ClInclude Include="Source\Public\Settings.h" />
     <ClInclude Include="Source\Public\Dumper.h" />
     <ClInclude Include="Source\Public\Mappings.h" />
     <ClInclude Include="Source\Public\MinHook.h" />

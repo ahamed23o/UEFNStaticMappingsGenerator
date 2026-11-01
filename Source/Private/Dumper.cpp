@@ -18,21 +18,36 @@ bool Dumper::DumpModule(PE Module)
     if (!Module.IsValid()) return false;
 
     Module.CallEntryPoint();
-    HandleMissingStructTypes();
+
+    for (const auto& inFlightClass : inFlightClasses) {
+        if (ClassDataMap.find(inFlightClass.Register) != ClassDataMap.end())
+            continue;
+
+        //set the classdata here since we can't get the classname in the Construct Hook
+        ClassDataMap.emplace(inFlightClass.Register, CompactClassData{ WStringToString(inFlightClass.Name) });
+
+        inFlightClass.Register(1); //must be 1
+    }
+
+    for (const auto& inFlightStruct : inFlightStructs) {
+        if (StructDataMap.find(WStringToString(inFlightStruct.Name)) != StructDataMap.end())
+            continue;
+
+        inFlightStruct.OuterRegister(0); //must be 0
+    }
+
+    for (const auto& inFlightEnum : inFlightEnums) {
+        if (EnumDataMap.find(WStringToString(inFlightEnum.Name)) != EnumDataMap.end())
+            continue;
+
+        inFlightEnum.OuterRegister(0); //must be 0
+    }
+
+    inFlightClasses.clear();
+    inFlightStructs.clear();
+    inFlightEnums.clear();
 
     return true;
-}
-
-void Dumper::HandleMissingStructTypes()
-{
-    for (auto Property : MissingStructTypes) {
-        if (((Dumper::FStructPropertyParams*)Property)->ScriptStructFunc) {
-            ((Dumper::FStructPropertyParams*)Property)->ScriptStructFunc(0); //must be 0
-        }
-        else {
-            std::cout << "ScriptStructFunc is still null for property: " << Property->NameUTF8 << "\n";
-        }
-    }
 }
 
 void Dumper::PrintInfo()
@@ -49,29 +64,14 @@ void Dumper::RegisterCompiledInInfo(const TCHAR* PackageName, const FClassRegist
         return;
     }
 
-    for (int i = 0; i < NumClassInfo; i++) {
-        if (ClassDataMap.find(ClassInfo[i].Register) != ClassDataMap.end())
-            continue;
-        
-        //set the classdata here since we can't get the classname in the Construct Hook
-        ClassDataMap.emplace(ClassInfo[i].Register, CompactClassData { WStringToString(ClassInfo[i].Name) });
+    for (int i = 0; i < NumClassInfo; i++)
+        inFlightClasses.push_back(ClassInfo[i]);
 
-        ClassInfo[i].Register(1); //must be 1
-    }
+    for (int i = 0; i < NumStructInfo; i++)
+        inFlightStructs.push_back(StructInfo[i]);
 
-    for (int i = 0; i < NumStructInfo; i++) {
-        if (StructDataMap.find(WStringToString(StructInfo[i].Name)) != StructDataMap.end())
-            continue;
-
-        StructInfo[i].OuterRegister(0); //must be 0
-    }
-
-    for (int i = 0; i < NumEnumInfo; i++) {
-        if (EnumDataMap.find(WStringToString(EnumInfo[i].Name)) != EnumDataMap.end())
-            continue;
-
-        EnumInfo[i].OuterRegister(0); //must be 0
-    }
+    for (int i = 0; i < NumEnumInfo; i++)
+        inFlightEnums.push_back(EnumInfo[i]);
 }
 
 void Dumper::ConstructUClass(const char** OutClass, const FClassParams* Params)
@@ -81,7 +81,6 @@ void Dumper::ConstructUClass(const char** OutClass, const FClassParams* Params)
         std::cout << "Failed to find function in ClassDataMap";
         return;
     }
-
 
     CompactClassData& ClassData = ClassDataMap.find(Params->ClassNoRegisterFunc)->second;
     ClassData.DependencySingletonFunction = Params->NumDependencySingletons == 1 ? nullptr : (*Params->DependencySingletonFuncArray);
@@ -180,13 +179,7 @@ void Dumper::ParseProperty(CompactPropertyData& PropertyData, const FPropertyPar
         break;
     }
     case EPropertyGenFlags::Struct: {
-        if (((Dumper::FStructPropertyParams*)Property)->ScriptStructFunc)
-        {
-            ((Dumper::FStructPropertyParams*)Property)->ScriptStructFunc(0);
-        }
-        else {
-            MissingStructTypes.push_back(Property);
-        }
+        ((Dumper::FStructPropertyParams*)Property)->ScriptStructFunc(0);
         break;
     }
     default:

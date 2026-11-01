@@ -9,9 +9,6 @@ public:
 	static bool DumpModule(PE Module);
 	static void PrintInfo();
 
-private:
-	static void HandleMissingStructTypes();
-
 public:
 	class FPropertyParamsBase;
 	struct FEnumeratorParam;
@@ -101,8 +98,8 @@ private:
 		const char* NameUTF8;
 		const FPropertyParamsBase* const* PropertyArray;
 		uint16                            NumProperties;
-		uint16                            SizeOf;
-		uint8                             AlignOf;
+		uint32                            UnpaddedSizeOf : 24;
+		uint32                            AlignOf : 8;
 		EObjectFlags                      ObjectFlags;
 		uint32                            StructFlags; // EStructFlags
 #if WITH_METADATA
@@ -147,7 +144,6 @@ private:
 
 	static inline const char* SetSparseClassDataStructName = "?SetSparseClassDataStruct@UClass@@QEAAXPEAVUScriptStruct@@@Z";
 
-	
 public:
 	enum class EPropertyGenFlags : uint8
 	{
@@ -548,7 +544,9 @@ public:
 		const FEnumeratorParam* PropertyArray;
 	};
 
-	static inline std::vector<const FPropertyParamsBase*> MissingStructTypes;
+	static inline std::vector<FClassRegisterCompiledInInfo> inFlightClasses;
+	static inline std::vector<FStructRegisterCompiledInInfo> inFlightStructs;
+	static inline std::vector<FEnumRegisterCompiledInInfo> inFlightEnums;
 
 	static inline std::unordered_map<void*, CompactClassData> ClassDataMap;
 	static inline std::unordered_map<std::string, CompactStructData> StructDataMap;

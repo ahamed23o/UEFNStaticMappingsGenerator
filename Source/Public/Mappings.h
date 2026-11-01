@@ -78,6 +78,9 @@ private:
 		/* Adds support for explicit enum values */
 		ExplicitEnumValues,
 
+		/* Adds support for engine versioning information */
+		EngineVersioning,
+
 		Latest,
 		LatestPlusOne,
 	};

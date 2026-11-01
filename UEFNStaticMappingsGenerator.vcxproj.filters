@@ -36,6 +36,9 @@
     <ClCompile Include="Source\Private\zstd.c">
       <Filter>Source\Private\Compression</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Private\Aes.cpp">
+      <Filter>Source\Private</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Public\Utils.h">
@@ -58,6 +61,12 @@
     </ClInclude>
     <ClInclude Include="Source\Public\zstd_errors.h">
       <Filter>Source\Public\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Public\Settings.h">
+      <Filter>Source\Public</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Public\Aes.h">
+      <Filter>Source\Public</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

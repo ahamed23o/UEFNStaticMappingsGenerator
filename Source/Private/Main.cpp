@@ -1,4 +1,5 @@
 #include "Public/Mappings.h"
+#include "Public/Aes.h"
 
 static const wchar_t* EngineModuleName = L"UnrealEditorFortnite-Engine-Win64-Shipping.dll";
 static const wchar_t* CommonModuleName = L"UnrealEditorFortnite-Common-Win64-Shipping.dll";
@@ -36,6 +37,7 @@ int main(int argc, char** argv)
 	PE CommonModule(CommonModuleName);
 
 	Dumper::SetupHooks(EngineModule);
+	Aes::SetupHooks(EngineModule);
 
 	Dumper::DumpModule(EngineModule);
 	Dumper::DumpModule(CommonModule);
@@ -47,6 +49,8 @@ int main(int argc, char** argv)
 
 	Mappings Mapping("Mappings.usmap");
 	Mapping.GenerateMappings();
+
+	Aes::GenerateAes("Aes.json");
 
 	std::cout << "Press enter to close.";
 	std::cin.get();
