@@ -141,6 +141,7 @@ private:
 	static inline const char* ConstructUClassName = "?ConstructUClass@UECodeGen_Private@@YAXAEAPEAVUClass@@AEBUFClassParams@1@@Z";
 	static inline const char* ConstructUScriptStructName = "?ConstructUScriptStruct@UECodeGen_Private@@YAXAEAPEAVUScriptStruct@@AEBUFStructParams@1@@Z";
 	static inline const char* ConstructUEnumName = "?ConstructUEnum@UECodeGen_Private@@YAXAEAPEAVUEnum@@AEBUFEnumParams@1@@Z";
+	static inline const char* ConstructUVerseEnumName = "?ConstructUVerseEnum@Private@CodeGen@Verse@@YAXAEAPEAVUEnum@@AEBUFVerseEnumParams@UECodeGen_Private@@@Z";
 
 	static inline const char* SetSparseClassDataStructName = "?SetSparseClassDataStruct@UClass@@QEAAXPEAVUScriptStruct@@@Z";
 

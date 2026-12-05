@@ -8,6 +8,7 @@ bool Dumper::SetupHooks(PE Module)
     PE::HookFunction(Module.FindExportedFunction(ConstructUClassName), ConstructUClass, nullptr);
     PE::HookFunction(Module.FindExportedFunction(ConstructUScriptStructName), ConstructUScriptStruct, nullptr);
     PE::HookFunction(Module.FindExportedFunction(ConstructUEnumName), ConstructUEnum, nullptr);
+    PE::HookFunction(Module.FindExportedFunction(ConstructUVerseEnumName), ConstructUEnum, nullptr);
 
     PE::HookFunction(Module.FindExportedFunction(SetSparseClassDataStructName), SetSparseClassDataStruct, nullptr);
     return true;
