@@ -1,5 +1,5 @@
 #pragma once
-#include <unordered_map>
+#include <map>
 #include "PE.h"
 
 class Dumper
@@ -549,8 +549,8 @@ public:
 	static inline std::vector<FStructRegisterCompiledInInfo> inFlightStructs;
 	static inline std::vector<FEnumRegisterCompiledInInfo> inFlightEnums;
 
-	static inline std::unordered_map<void*, CompactClassData> ClassDataMap;
-	static inline std::unordered_map<std::string, CompactStructData> StructDataMap;
-	static inline std::unordered_map<std::string, CompactEnumData> EnumDataMap;
+	static inline std::map<void*, CompactClassData> ClassDataMap;
+	static inline std::map<std::string, CompactStructData> StructDataMap;
+	static inline std::map<std::string, CompactEnumData> EnumDataMap;
 };
 

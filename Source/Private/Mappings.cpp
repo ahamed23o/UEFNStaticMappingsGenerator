@@ -8,20 +8,35 @@ void Mappings::GenerateMappings()
 		std::cout << "Nothing to generate!\n";
 		return;
 	}
+	int HandledEnums = 0;
+	int HandledClasses = 0;
+	int HandledStructs = 0;
 
-	for (auto [Name, EnumData] : Dumper::EnumDataMap)
-	{
-		GenerateEnum(Name, EnumData);
-	}
+	while (HandledEnums < Dumper::EnumDataMap.size() || HandledClasses < Dumper::ClassDataMap.size() || HandledStructs < Dumper::StructDataMap.size())
+	{	
+		for (; HandledEnums < Dumper::EnumDataMap.size(); HandledEnums++)
+		{
+			auto it = Dumper::EnumDataMap.begin();
+			std::advance(it, HandledEnums);
 
-	for (auto [Function, ClassData] : Dumper::ClassDataMap)
-	{
-		GenerateClassOrStructs(ClassData);
-	}
+			GenerateEnum(it->first, it->second);
+		}
 
-	for (auto [Name, StructData] : Dumper::StructDataMap)
-	{
-		GenerateClassOrStructs(StructData);
+		for (; HandledClasses < Dumper::ClassDataMap.size(); HandledClasses++)
+		{
+			auto it = Dumper::ClassDataMap.begin();
+			std::advance(it, HandledClasses);
+
+			GenerateClassOrStructs(it->second);
+		}
+
+		for (; HandledStructs < Dumper::StructDataMap.size(); HandledStructs++)
+		{	
+			auto it = Dumper::StructDataMap.begin();
+			std::advance(it, HandledStructs);
+
+			GenerateClassOrStructs(it->second);
+		}
 	}
 
 	std::stringstream DataStream;
@@ -91,7 +106,6 @@ int32 Mappings::GetOrAddNameIndex(std::string Name)
 	if (result != GNameMap.end()) {
 		return result->second;
 	}
-
 
 	GNameMap.insert({ Name, (int32)GNameMap.size() });
 

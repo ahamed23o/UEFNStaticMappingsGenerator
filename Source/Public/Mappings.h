@@ -128,7 +128,7 @@ private:
 		return EnumParam.substr(Result + 2);
 	}
 
-	std::unordered_map<std::string, int32> GNameMap;
+	std::map<std::string, int32> GNameMap;
 	std::stringstream GNameStream;
 	std::stringstream GStructStream;
 	std::stringstream GEnumStream;
