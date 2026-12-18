@@ -166,9 +166,18 @@ void Dumper::ParseProperty(CompactPropertyData& PropertyData, const FPropertyPar
         PropertyData.PropertyLinks.push_back(ValueProperty);
         break;
     }
+    case EPropertyGenFlags::Enum:
+    {
+        ((Dumper::FEnumPropertyParams*)Property)->EnumFunc(0);
+
+        CompactPropertyData KeyProperty;
+        ParseProperty(KeyProperty, PropertyParams, NumProperties);
+
+        PropertyData.PropertyLinks.push_back(KeyProperty);
+        break;
+    }
     case EPropertyGenFlags::Array:
     case EPropertyGenFlags::Set:
-    case EPropertyGenFlags::Enum:
     case EPropertyGenFlags::Optional:
     case EPropertyGenFlags::VerseString:
     case EPropertyGenFlags::VerseLegacyValue:

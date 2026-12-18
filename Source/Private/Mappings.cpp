@@ -8,35 +8,20 @@ void Mappings::GenerateMappings()
 		std::cout << "Nothing to generate!\n";
 		return;
 	}
-	int HandledEnums = 0;
-	int HandledClasses = 0;
-	int HandledStructs = 0;
 
-	while (HandledEnums < Dumper::EnumDataMap.size() || HandledClasses < Dumper::ClassDataMap.size() || HandledStructs < Dumper::StructDataMap.size())
-	{	
-		for (; HandledEnums < Dumper::EnumDataMap.size(); HandledEnums++)
-		{
-			auto it = Dumper::EnumDataMap.begin();
-			std::advance(it, HandledEnums);
+	for (auto [Name, EnumData] : Dumper::EnumDataMap)
+	{
+		GenerateEnum(Name, EnumData);
+	}
 
-			GenerateEnum(it->first, it->second);
-		}
+	for (auto [Function, ClassData] : Dumper::ClassDataMap)
+	{
+		GenerateClassOrStructs(ClassData);
+	}
 
-		for (; HandledClasses < Dumper::ClassDataMap.size(); HandledClasses++)
-		{
-			auto it = Dumper::ClassDataMap.begin();
-			std::advance(it, HandledClasses);
-
-			GenerateClassOrStructs(it->second);
-		}
-
-		for (; HandledStructs < Dumper::StructDataMap.size(); HandledStructs++)
-		{	
-			auto it = Dumper::StructDataMap.begin();
-			std::advance(it, HandledStructs);
-
-			GenerateClassOrStructs(it->second);
-		}
+	for (auto [Name, StructData] : Dumper::StructDataMap)
+	{
+		GenerateClassOrStructs(StructData);
 	}
 
 	std::stringstream DataStream;
